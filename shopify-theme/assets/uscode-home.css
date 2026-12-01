@@ -52,6 +52,63 @@
   .uh-numeral { font-size: 120px; }
 }
 
+/* hero, file style (style brief, mapped onto US CODE tokens): a file label row, the headline in giant
+   Archivo ExtraCondensed caps, a changing line with live prices, bracketed actions, and the product
+   photograph torn down the middle, colour on the left and black and white on the right */
+.uh-hero--file { grid-template-columns: minmax(0, 6fr) minmax(0, 7fr); grid-template-rows: auto 1fr; row-gap: clamp(16px, 2vw, 28px); }
+.uh-hero__meta { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 12px; border-bottom: 2px solid var(--color-text); }
+.uh-hero--file .uh-hero__copy { align-self: end; }
+.uh-hero--file .uh-h1 { font-size: clamp(56px, 6.6vw, 98px); line-height: 0.86; letter-spacing: -0.005em; word-spacing: 0.06em; margin: 0 0 0 -0.02em; text-wrap: balance; }
+.uh-hero--file .uh-hero__sub { font-size: 16px; line-height: 25px; margin-top: 20px; max-width: 40ch; }
+.uh-hero--file .uh-ctas { align-items: center; gap: 22px; margin-top: 26px; }
+.uh-hero--file .btn { text-transform: uppercase; letter-spacing: 0.06em; font-size: 14px; }
+.uh-textlink { color: var(--color-text); text-decoration: none; min-height: 48px; display: inline-flex; align-items: center;
+  background-image: linear-gradient(currentColor, currentColor); background-repeat: no-repeat; background-size: 0% 2px; background-position: 0 calc(100% - 12px);
+  transition: background-size var(--m-in, 150ms) var(--m-ease, ease); }
+.uh-textlink:hover, .uh-textlink:focus-visible { background-size: 100% 2px; color: var(--color-accent); }
+.uh-hero--file .uh-from { margin-top: 14px; color: var(--color-text); letter-spacing: var(--label-track); }
+.uh-hero--file .uh-trustrow { gap: 6px 16px; margin-top: 22px; padding-top: 14px; }
+.uh-hero--file .uh-trustrow li { font-size: var(--label-size); }
+.uh-hero--file .uh-herofig .uh-frame > img { object-position: 50% 0%; }
+
+/* the changing line: one phrase at a time, sliding up; a pause button; reduced motion shows the first */
+.uh-rot { display: flex; align-items: center; gap: 10px; margin-top: 18px; color: var(--color-accent); }
+.uh-rot__win { display: block; flex: none; height: 16px; overflow: hidden; }
+.uh-rot__list { display: grid; transition: transform 600ms cubic-bezier(.7, 0, .2, 1); }
+.uh-rot__item { display: block; height: 16px; line-height: 16px; white-space: nowrap; }
+.uh-rot__item .u-price { color: var(--color-text); }
+.uh-rot__pause { width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 2px solid var(--color-divider); background: none; color: var(--color-text); cursor: pointer; }
+.uh-rot__pause svg { width: 10px; height: 10px; fill: currentColor; }
+.uh-rot__pause:hover { border-color: var(--color-text); }
+@media (max-width: 989px) { .uh-rot__pause { width: 44px; height: 44px; } }
+
+/* the torn split */
+.uh-frame--split > .uh-split__bw { filter: grayscale(1) contrast(1.08); clip-path: polygon(53.20% 0.00%, 51.35% 3.95%, 52.07% 6.69%, 53.39% 10.17%, 50.87% 13.56%, 52.20% 16.62%, 52.89% 21.16%, 52.00% 24.42%, 53.16% 27.44%, 53.15% 30.33%, 52.33% 34.23%, 51.16% 38.38%, 54.57% 42.72%, 53.61% 46.99%, 50.41% 49.33%, 54.78% 53.41%, 50.49% 57.93%, 50.73% 61.43%, 51.77% 64.69%, 53.71% 68.43%, 51.62% 70.70%, 54.25% 75.00%, 51.32% 79.44%, 50.81% 82.42%, 52.25% 85.34%, 53.25% 88.44%, 52.44% 90.88%, 54.38% 95.22%, 50.51% 97.81%, 52.70% 100.00%, 100% 100%, 100% 0%); }
+.uh-frame--split > .uh-tear { position: absolute; inset: 0; z-index: 1; background: var(--color-bg); clip-path: polygon(52.30% 0.00%, 50.45% 3.95%, 51.17% 6.69%, 52.49% 10.17%, 49.97% 13.56%, 51.30% 16.62%, 51.99% 21.16%, 51.10% 24.42%, 52.26% 27.44%, 52.25% 30.33%, 51.43% 34.23%, 50.26% 38.38%, 53.67% 42.72%, 52.71% 46.99%, 49.51% 49.33%, 53.88% 53.41%, 49.59% 57.93%, 49.83% 61.43%, 50.87% 64.69%, 52.81% 68.43%, 50.72% 70.70%, 53.35% 75.00%, 50.42% 79.44%, 49.91% 82.42%, 51.35% 85.34%, 52.35% 88.44%, 51.54% 90.88%, 53.48% 95.22%, 49.61% 97.81%, 51.80% 100.00%, 100% 100%, 100% 0%);
+  filter: drop-shadow(-2px 0 2px rgb(31 30 28 / 0.18)); }
+.uh-frame--split > img:first-child { z-index: 0; }
+.uh-frame--split > .uh-split__bw { z-index: 2; }
+
+/* a loop drawn around the print in the eye mark's line, once, as the hero enters */
+.uh-doodle { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.uh-doodle__loop { fill: none; stroke: var(--color-accent); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round;
+  stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.m-enter:not(.m-enter-done) [data-enter]:not(.is-entering, .is-entered) .uh-doodle__loop { stroke-dashoffset: 1; }
+  [data-enter].is-entering .uh-doodle__loop { animation: uh-draw 1100ms cubic-bezier(.7, 0, .2, 1) 650ms both; }
+}
+@keyframes uh-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+@media (max-width: 860px) {
+  .uh-hero--file { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto minmax(260px, 1fr); }
+  .uh-hero--file .uh-h1 { font-size: clamp(52px, 15vw, 84px); }
+  .uh-hero--file .uh-ctas { gap: 8px 18px; margin-top: 22px; }
+  .uh-hero--file .uh-textlink { letter-spacing: 0.1em; }
+  .uh-hero__meta > span:last-child { display: none; }
+  .uh-hero--file .uh-herofig .uh-frame > img { object-position: 50% 22%; }
+  .uh-frame > .uh-doodle { display: none; }
+}
+
 /* steps */
 .uh-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; background: var(--color-divider); border: 2px solid var(--color-divider); }
 .uh-step { background: var(--color-bg); padding: clamp(24px, 3vw, 36px); display: grid; gap: 14px; align-content: start; }
@@ -269,6 +326,8 @@
 .uh-sticky p { margin: 0; font-size: 12px; line-height: 16px; }
 .uh-sticky p b { display: block; font-family: var(--font-heading); font-size: 14px; }
 .uh-sticky .btn { min-height: 44px; }
+.uh-sticky p.u-label b { display: block; font-family: var(--font-display); font-stretch: var(--display-stretch); font-weight: var(--display-weight); font-size: 20px; letter-spacing: 0; word-spacing: 0.12em; line-height: 1; margin-bottom: 4px; }
+.uh-sticky__btn { text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px; }
 @media (max-width: 860px) { .uh-sticky { display: flex; } }
 
 @media (prefers-reduced-motion: reduce) {

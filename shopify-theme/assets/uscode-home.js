@@ -22,6 +22,26 @@
       }, { rootMargin: '100px' }).observe(v);
     });
 
+    // the hero's changing line: one phrase every 2.8 s, a pause button (WCAG 2.2.2), still under
+    // reduced motion, stopped while the tab is hidden
+    root.querySelectorAll('[data-uh-rot]').forEach((rot) => {
+      const list = rot.querySelector('.uh-rot__list');
+      const items = list ? [...list.children] : [];
+      const btn = rot.querySelector('[data-uh-rot-pause]');
+      if (items.length < 2 || reduce()) return;
+      let i = 0; let paused = false; let timer = 0;
+      const step = () => { i = (i + 1) % items.length; list.style.transform = `translateY(${-i * items[0].offsetHeight}px)`; };
+      const run = () => { clearInterval(timer); if (!paused && !document.hidden) timer = setInterval(step, 2800); };
+      const paint = () => {
+        btn.setAttribute('aria-label', paused ? 'Play the changing line' : 'Pause the changing line');
+        btn.innerHTML = paused ? ICON_PLAY : ICON_PAUSE;
+      };
+      btn.hidden = false;
+      btn.addEventListener('click', () => { paused = !paused; paint(); run(); });
+      document.addEventListener('visibilitychange', run);
+      paint(); run();
+    });
+
     const pc = root.querySelector('[data-uh-chapters]');
     if (pc) chapters(pc);
     root.querySelectorAll('[data-uh-develop]').forEach(develop);

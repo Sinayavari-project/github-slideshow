@@ -10,9 +10,23 @@ body {
   letter-spacing: 0.01em;
 }
 
-.header-menu, .menu-list__link {
-  letter-spacing: 0.06em;
+/* Header in the brand's file voice: menu words and the announcement as wide-tracked caps labels,
+   the cart count in a square tag (no round shapes in the brand). Structure stays Horizon's. */
+html .header-menu .menu-list__link,
+html .header__drawer .menu-list__link {
+  font-weight: 500;
+  letter-spacing: var(--label-track, 0.14em);
+  text-transform: uppercase;
 }
+html .announcement-bar__text {
+  letter-spacing: var(--label-track, 0.14em);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+html .cart-bubble__background,
+html .cart-bubble[data-maintain-ratio] .cart-bubble__background { border-radius: 0; }
+html .cart-bubble { width: 18px; }
+html .cart-bubble__text { font-weight: 700; font-variant-numeric: tabular-nums; }
 
 /* Skip link: hidden until it gets keyboard focus. */
 html body .skip-to-content-link:not(:focus-visible) {

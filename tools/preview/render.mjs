@@ -148,7 +148,9 @@ async function renderSection(id, s, extra) {
   });
   const section = { id, settings: settingsFor(schema.settings, s.settings || {}), blocks };
   const src = raw.replace(/{%-?\s*schema\s*-?%}[\s\S]*?{%-?\s*endschema\s*-?%}/, '');
-  const html = await engine.parseAndRender(src, { section, settings: globalSettings, shop, routes, cart, request: { path: extra.path, page_type: extra.pageType }, collections: { all: collectionOf('all') }, all_products: products, ...extra.scope });
+  const globals = { settings: globalSettings, shop, routes, cart, request: { path: extra.path, page_type: extra.pageType }, collections: { all: collectionOf('all') }, all_products: products };
+  // Shopify's global objects are visible inside snippets too
+  const html = await engine.parseAndRender(src, { section, ...globals, ...extra.scope }, { globals });
   const tag = schema.tag || 'div';
   return `<${tag} id="shopify-section-${id}" class="shopify-section${schema.class ? ' ' + schema.class : ''}">${html}</${tag}>`;
 }
@@ -176,8 +178,8 @@ async function page(name, { template, pageType, scope = {}, path: p }) {
   const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>US CODE preview: ${name}</title><meta name="description" content="Local preview of the US CODE theme.">
 <link rel="stylesheet" href="/assets/uscode-tokens.css"><link rel="stylesheet" href="/assets/uscode-overrides.css"><link rel="stylesheet" href="/assets/uscode-motion.css"><script>document.documentElement.classList.add('m-enter');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700)</script><script src="/assets/uscode-motion.js" defer></script>
-<style>.pv-ann{background:var(--color-text);color:var(--color-bg);font:500 12px/1 var(--font-body);display:flex;gap:32px;justify-content:center;padding:10px 16px;overflow:hidden;white-space:nowrap}.pv-ann span+span{display:none}
-.pv-header{display:flex;align-items:center;gap:24px;padding:0 var(--edge);height:64px;border-bottom:2px solid var(--color-divider);position:sticky;top:0;z-index:50;background:var(--color-bg)}.pv-header nav{display:flex;gap:20px;margin-left:auto}.pv-header a{text-decoration:none;font:500 14px var(--font-body);min-height:44px;display:inline-flex;align-items:center}
+<style>.pv-ann{background:var(--color-text);color:var(--color-bg);font:500 12px/1 var(--font-body);letter-spacing:.14em;text-transform:uppercase;display:flex;gap:32px;justify-content:center;padding:10px 16px;overflow:hidden;white-space:nowrap}.pv-ann span+span{display:none}
+.pv-header{display:flex;align-items:center;gap:24px;padding:0 var(--edge);height:64px;border-bottom:2px solid var(--color-divider);position:sticky;top:0;z-index:50;background:var(--color-bg)}.pv-header nav{display:flex;gap:20px;margin-left:auto}.pv-header a{text-decoration:none;font:500 12px var(--font-body);letter-spacing:.14em;text-transform:uppercase;min-height:44px;display:inline-flex;align-items:center}
 @media (max-width:749px){.pv-header nav{display:none}.pv-cart{margin-left:auto}}body{--header-group-height:98px;--header-height:66px}</style></head>
 <body><a class="skip-to-content-link" href="#MainContent">Skip to content</a>${stubHeader()}<main id="MainContent">${main}</main>${footer}</body></html>`;
   fs.mkdirSync(OUT, { recursive: true });

@@ -41,8 +41,8 @@
       ],
       "settings": {
         "eyebrow": "Drop 01 · 300 numbered pieces",
-        "heading": "A T-shirt that plays back your memory",
-        "subheading": "Real eyes printed on the back, a chip behind the chest logo. Tap it with any phone and the photo, voice note or video you chose plays.",
+        "heading": "A T-shirt that plays back your *memory*",
+        "subheading": "Real eyes printed on the back, a chip behind the chest logo. Tap it with any phone and the photo, voice note or video you chose *plays*.",
         "cta_label": "Shop the drop",
         "cta_link": "shopify://collections/drop-01",
         "price_product": "us-code-eyes-only-memory-tee-black-personalized",
@@ -57,7 +57,13 @@
         "sticky_bar": true,
         "sticky_title": "Drop 01",
         "sticky_button": "Shop the drop",
-        "drop_collection": "drop-01"
+        "drop_collection": "drop-01",
+        "style": "file",
+        "meta_left": "*01.* For your eyes only",
+        "meta_right": "(Drop 01) (001–300) (13.56 MHz)",
+        "rotate": "For your eyes only\nEssential [Essential]\nMemory [Memory]\nSignature [Signature]",
+        "split": true,
+        "doodle": true
       }
     },
     "how": {
