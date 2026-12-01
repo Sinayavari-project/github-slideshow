@@ -1,5 +1,5 @@
 {{ 'uscode-home.css' | asset_url | stylesheet_tag }}
-{%- if section.settings.show_verify -%}<script src="{{ 'uscode-home.js' | asset_url }}" defer></script>{%- endif -%}
+{%- if section.settings.show_verify or section.settings.develop -%}<script src="{{ 'uscode-home.js' | asset_url }}" defer></script>{%- endif -%}
 <div class="uh">
   <section class="uh-sec{% if section.settings.flush_top %} uh-sec--flush{% endif %}{% if section.settings.rule_above %} uh-rule{% endif %}">
     <div class="uh-wrap uh-split{% if section.settings.reverse %} uh-split--rev{% endif %}">
@@ -18,7 +18,7 @@
         {%- endif -%}
       </div>
       <figure class="uh-shot">
-        <div class="uh-frame{% if section.settings.contain %} uh-frame--contain{% endif %}">
+        <div class="uh-frame{% if section.settings.contain %} uh-frame--contain{% endif %}"{% if section.settings.develop %} data-uh-develop data-moment="picture-develops"{% endif %}>
           {%- if section.settings.image != blank -%}
             {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 861px) 48vw, 100vw' }}
           {%- else -%}
@@ -40,6 +40,7 @@
     { "type": "text", "id": "heading", "label": "Heading", "default": "A memory, not a graphic." },
     { "type": "richtext", "id": "text", "label": "Text" },
     { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "develop", "label": "Develop the photograph as it scrolls in", "default": false, "info": "Once per visit, about 1.6 s: it comes up out of a faint grey print. Use on one section of the page at most." },
     { "type": "checkbox", "id": "contain", "label": "Show whole image", "default": false },
     { "type": "text", "id": "caption", "label": "Caption" },
     { "type": "checkbox", "id": "reverse", "label": "Image on the left", "default": false },

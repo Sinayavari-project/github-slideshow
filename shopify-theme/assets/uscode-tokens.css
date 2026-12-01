@@ -2,20 +2,42 @@
 @import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700&display=swap');
 
 :root {
-  /* Color */
-  --color-bg: #F2F2F2;          /* Off-White — page ground */
-  --color-surface: #E8E7E4;
-  --color-text: #1F1E1C;        /* Warm Near-Black — ink, dark fields */
-  --color-accent: #582123;      /* Deep Maroon — the one accent */
+  /* Colour, in three layers (reference -> semantic -> components use the semantic names).
+     Reference ramps are built in OKLCH with even lightness steps by tools/preview/tokens.mjs;
+     the brand anchors stay exact: ground #F2F2F2, ink #1F1E1C, maroon #582123 (maroon-700). */
+  --ref-neutral-50: #f8f7f4; --ref-neutral-100: #f0efec; --ref-neutral-200: #e1dfdc; --ref-neutral-300: #cfcdca; --ref-neutral-400: #b3b1ad; --ref-neutral-500: #8e8c88;
+  --ref-neutral-600: #6f6d69; --ref-neutral-700: #565450; --ref-neutral-800: #3f3d39; --ref-neutral-900: #292724; --ref-neutral-950: #1b1916;
+  --ref-maroon-50: #fef4f4; --ref-maroon-100: #f8eceb; --ref-maroon-200: #ecdbda; --ref-maroon-300: #ddc8c7; --ref-maroon-400: #c6a9a8; --ref-maroon-500: #a78180;
+  --ref-maroon-600: #7e4f4e; --ref-maroon-700: #582123; --ref-maroon-800: #441416; --ref-maroon-900: #32080c; --ref-maroon-950: #220204;
+
+  /* Semantic roles. Text pairs are checked on the ground and on the surface:
+     text 14.9:1, text-muted 7.3:1 (body copy), text-subtle 4.8:1 (labels 13px and up, never body). */
+  --color-bg: #F2F2F2;          /* Off-White: page ground */
+  --color-surface: #E8E7E4;     /* image frames, quiet panels */
+  --color-raised: var(--ref-neutral-50);
+  --color-text: #1F1E1C;        /* Warm Near-Black: ink, dark fields */
+  --color-text-muted: #504f4b;
+  --color-text-subtle: #6c6a67;
+  --color-accent: #582123;      /* Deep Maroon: the one accent */
+  --color-on-accent: var(--color-bg);   /* 11.3:1 on maroon */
+  --color-on-accent-muted: var(--ref-maroon-200); /* 9.5:1 on maroon */
   --color-divider: #D8D6D1;
+  --color-line-strong: var(--ref-neutral-500);
+  /* Hover and press are derived from the base in OKLab, not picked: a step toward the ink. */
+  --color-accent-hover: color-mix(in oklab, var(--color-accent) 84%, var(--color-text));
+  --color-accent-press: color-mix(in oklab, var(--color-accent) 70%, var(--color-text));
+  --color-ink-hover: color-mix(in oklab, var(--color-text) 86%, var(--color-bg));
+  --color-tint: color-mix(in oklab, var(--color-accent) 7%, var(--color-bg));
+  --color-scrim: color-mix(in oklab, var(--color-text) 62%, transparent);
+  --color-focus: var(--color-accent);
 
-  --color-neutral-100: #F7F6F4; --color-neutral-200: #EAE9E6; --color-neutral-300: #D8D6D1;
-  --color-neutral-400: #B6B3AE; --color-neutral-500: #8C8983; --color-neutral-600: #6F6C67;
-  --color-neutral-700: #55534F; --color-neutral-800: #3A3936; --color-neutral-900: #26251F;
-
-  --color-accent-100: #F4EDED; --color-accent-200: #E7D7D7; --color-accent-300: #CDB0B1;
-  --color-accent-400: #A2767A; --color-accent-500: #6E2E31; --color-accent-600: #4A1B1D;
-  --color-accent-700: #582123; --color-accent-800: #421819; --color-accent-900: #2E1011;
+  /* Legacy names, kept so existing sections keep their look (accent-600 was the darker hover). */
+  --color-neutral-100: var(--ref-neutral-50); --color-neutral-200: var(--ref-neutral-100); --color-neutral-300: #D8D6D1;
+  --color-neutral-400: var(--ref-neutral-400); --color-neutral-500: var(--ref-neutral-500); --color-neutral-600: var(--ref-neutral-600);
+  --color-neutral-700: var(--ref-neutral-700); --color-neutral-800: var(--ref-neutral-800); --color-neutral-900: var(--ref-neutral-900);
+  --color-accent-100: var(--ref-maroon-100); --color-accent-200: var(--ref-maroon-200); --color-accent-300: var(--ref-maroon-300);
+  --color-accent-400: var(--ref-maroon-400); --color-accent-500: var(--ref-maroon-600); --color-accent-600: var(--color-accent-hover);
+  --color-accent-700: var(--color-accent); --color-accent-800: var(--ref-maroon-800); --color-accent-900: var(--ref-maroon-900);
 
   /* Type */
   --font-heading: "Archivo", system-ui, sans-serif;
@@ -33,7 +55,7 @@
 body { margin: 0; background: var(--color-bg); color: var(--color-text); font-family: var(--font-body); text-wrap: pretty; }
 a { color: var(--color-text); }
 a:hover { color: var(--color-accent); }
-:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 
 .wordmark { font-family: var(--font-heading); font-weight: 500; letter-spacing: 0.3em; text-transform: uppercase; white-space: nowrap; display: inline-flex; align-items: center; }
 .wordmark svg { margin-right: 0.6em; flex: none; }
@@ -41,7 +63,7 @@ a:hover { color: var(--color-accent); }
 .btn { display: inline-flex; align-items: center; justify-content: flex-start; gap: 8px; padding: 12px 20px; border: 2px solid var(--color-text);
   font-family: var(--font-heading); font-weight: 700; font-size: 15px; border-radius: 0; cursor: pointer; background: transparent; color: var(--color-text); }
 .btn-primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-bg); }
-.btn-primary:hover { background: var(--color-accent-600); border-color: var(--color-accent-600); }
-.btn-ghost:hover, .btn-secondary:hover { background: var(--color-accent-100); }
+.btn-primary:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
+.btn-ghost:hover, .btn-secondary:hover { background: var(--color-tint); }
 
 .kicker { display: block; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-accent-700); }

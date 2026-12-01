@@ -1,5 +1,43 @@
 {{ 'uscode-home.css' | asset_url | stylesheet_tag }}
+{%- if section.settings.layout == 'chapters' -%}<script src="{{ 'uscode-home.js' | asset_url }}" defer></script>{%- endif -%}
 <div class="uh">
+  {%- if section.settings.layout == 'chapters' -%}
+    {%- comment -%}
+      Pinned chapters (a dealt moment of the taste skill): on a wide screen the section holds for one
+      screen of scroll while its steps open one at a time and the frame at the right changes to each
+      step's picture. Phones, short screens, reduced motion and no script: every step stands with its
+      picture beside or under it.
+    {%- endcomment -%}
+    <section class="uh-sec uh-pc{% if section.settings.rule_above %} uh-rule{% endif %}" id="{{ section.settings.anchor | default: 'how' | handleize }}" data-uh-chapters data-moment="pinned-chapters">
+      <div class="uh-wrap uh-pc__grid">
+        <div class="uh-pc__text">
+          <div>
+            {%- if section.settings.eyebrow != blank -%}<span class="uh-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+            <h2 class="uh-h2">{{ section.settings.heading }}</h2>
+            {%- if section.settings.text != blank -%}<p class="uh-lede">{{ section.settings.text }}</p>{%- endif -%}
+          </div>
+          <ol class="uh-pc__steps" role="list">
+            {%- for block in section.blocks -%}
+              <li class="uh-pc__step" {{ block.shopify_attributes }}>
+                <h3><span class="uh-step__n">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>{{ block.settings.title }}</h3>
+                <p>{{ block.settings.text }}</p>
+                <figure class="uh-pc__visual uh-frame">
+                  {%- if block.settings.video_url != blank -%}
+                    {% render 'uscode-video', url: block.settings.video_url, poster: block.settings.image, attrs: 'muted loop playsinline data-uh-autoplay', preload: 'none', label: block.settings.title %}
+                  {%- elsif block.settings.image != blank -%}
+                    {{ block.settings.image | image_url: width: 1200 | image_tag: loading: 'lazy', widths: '480, 720, 960, 1200', sizes: '(min-width: 1024px) 46vw, 100vw', alt: block.settings.image.alt | default: block.settings.title }}
+                  {%- else -%}
+                    {{ 'lifestyle-1' | placeholder_svg_tag }}
+                  {%- endif -%}
+                </figure>
+              </li>
+            {%- endfor -%}
+          </ol>
+        </div>
+        <div class="uh-pc__visuals"></div>
+      </div>
+    </section>
+  {%- else -%}
   <section class="uh-sec{% if section.settings.rule_above %} uh-rule{% endif %}" id="{{ section.settings.anchor | default: 'how' | handleize }}">
     <div class="uh-wrap">
       <div class="uh-sechead">
@@ -19,6 +57,7 @@
       </div>
     </div>
   </section>
+  {%- endif -%}
 </div>
 
 {% schema %}
@@ -27,7 +66,12 @@
   "tag": "div",
   "settings": [
     { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "How it works" },
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Three steps. No app." },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "How the memory tee works" },
+    { "type": "text", "id": "text", "label": "Line under the heading" },
+    { "type": "select", "id": "layout", "label": "Layout", "options": [
+      { "value": "cards", "label": "Three cards" },
+      { "value": "chapters", "label": "Chapters with a picture each" }
+    ], "default": "cards", "info": "Chapters hold on screen on wide screens while each step opens and its picture changes." },
     { "type": "text", "id": "anchor", "label": "Link anchor", "default": "how", "info": "Buttons linking to #how scroll here." },
     { "type": "checkbox", "id": "rule_above", "label": "Line above", "default": true }
   ],
@@ -42,7 +86,9 @@
           { "value": "lock", "label": "Lock" }, { "value": "eye", "label": "Eye" }, { "value": "check", "label": "Check" }
         ], "default": "layers" },
         { "type": "text", "id": "title", "label": "Title", "default": "Choose your tier" },
-        { "type": "textarea", "id": "text", "label": "Text" }
+        { "type": "textarea", "id": "text", "label": "Text" },
+        { "type": "image_picker", "id": "image", "label": "Picture", "info": "Chapters layout. Also the poster of the video below." },
+        { "type": "text", "id": "video_url", "label": "Or a muted video", "info": "Chapters layout. A full link or a theme asset filename such as founders-memory.mp4. Plays only while its step is on screen, with a pause button." }
       ]
     }
   ],

@@ -497,7 +497,8 @@
       let queued = false;
       const check = () => {
         queued = false;
-        const on = atc.getBoundingClientRect().bottom < 0;
+        const foot = document.querySelector('.uscode-footer');
+        const on = atc.getBoundingClientRect().bottom < 0 && !(foot && foot.getBoundingClientRect().top < window.innerHeight);
         if (on === sticky.classList.contains('is-on')) return;
         sticky.classList.toggle('is-on', on);
         sticky.inert = !on;

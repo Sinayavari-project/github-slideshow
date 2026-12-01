@@ -14,12 +14,12 @@
 
 <div class="uh" data-section="{{ section.id }}">
   <div class="uh-wrap">
-    <section class="uh-hero" aria-label="{{ section.settings.heading | escape }}">
+    <section class="uh-hero" aria-label="{{ section.settings.heading | strip_html | escape }}" data-enter>
       <div>
-        {%- if section.settings.eyebrow != blank -%}<span class="uh-eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        {%- if section.settings.eyebrow != blank -%}<span class="uh-eyebrow" data-enter-text>{{ section.settings.eyebrow }}</span>{%- endif -%}
         <h1 class="uh-h1">{{ section.settings.heading }}</h1>
-        {%- if section.settings.subheading != blank -%}<p class="uh-hero__sub">{{ section.settings.subheading }}</p>{%- endif -%}
-        <div class="uh-ctas" data-uh-sticky-anchor>
+        {%- if section.settings.subheading != blank -%}<p class="uh-hero__sub" data-enter-text>{{ section.settings.subheading }}</p>{%- endif -%}
+        <div class="uh-ctas" data-uh-sticky-anchor data-enter-text>
           {%- if section.settings.cta_label != blank -%}
             <a class="btn btn-primary" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ cta_label }}</a>
           {%- endif -%}
@@ -27,9 +27,9 @@
             <a class="btn btn-ghost" href="{{ section.settings.cta2_link | default: '#how' }}">{{ section.settings.cta2_label }}</a>
           {%- endif -%}
         </div>
-        {%- if from_price -%}<p class="uh-from">From {{ from_price }}</p>{%- endif -%}
+        {%- if from_price -%}<p class="uh-from" data-enter-text>From {{ from_price }}</p>{%- endif -%}
         {%- if section.blocks.size > 0 -%}
-          <ul class="uh-trustrow" role="list">
+          <ul class="uh-trustrow" role="list" data-enter-text>
             {%- for block in section.blocks -%}
               <li {{ block.shopify_attributes }}>{% render 'uscode-icon', name: block.settings.icon %}{{ block.settings.text }}</li>
             {%- endfor -%}
@@ -41,9 +41,9 @@
           <span class="uh-numeral" aria-hidden="true">{{ section.settings.numeral }}</span>
         {%- endif -%}
         <figure class="uh-shot">
-          <div class="uh-frame">
+          <div class="uh-frame" data-enter-frame>
             {%- if section.settings.image != blank -%}
-              {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 861px) 45vw, 100vw' }}
+              {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 861px) 56vw, 100vw' }}
             {%- else -%}
               {{ 'product-apparel-1' | placeholder_svg_tag }}
             {%- endif -%}

@@ -1,0 +1,143 @@
+/* US CODE: motion and interaction layer, loaded on every page after uscode-overrides.css.
+   What moves, and nothing else (no scroll reveals, no parallax, no carousels that advance):
+   1. the press: every control answers on pointer-down, 90ms, translate 1px and scale .985;
+   2. the hover: buttons step 1px, linked cards lift 2px, their photo zooms 1.03 inside its frame,
+      text links draw their underline left to right; fine pointers only, so a phone never sticks;
+   3. the hero enters once on load (uscode-motion.js), about 1.1 s;
+   4. floating bars and sheets are a material: translucent, blurred, arriving on one critically
+      damped curve and leaving along the same path.
+   Values follow the taste-skill motion layer (MIT, Leonxlnx) and Apple's fluid-interface guidance
+   (WWDC 2018, via Emil Kowalski's apple-design skill, MIT). Reduced motion keeps every colour change
+   and swaps travel for a deeper tone. */
+:root {
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --m-panel: 240ms;
+  --m-close: 160ms;
+  --m-image: 600ms;
+  --m-image-out: 400ms;
+  --m-ease: cubic-bezier(.2, .8, .2, 1);          /* the one UI ease-out */
+  --m-ease-enter: cubic-bezier(.22, 1, .36, 1);   /* an entrance settling: critically damped, never past its mark */
+  --m-material: color-mix(in oklab, var(--color-bg) 82%, transparent);
+}
+
+/* ------------------------------------------------------------ the press (every pointer) */
+/* No 300ms wait and no grey flash: the control's own pressed state is the feedback. */
+:is(.btn, .button, button, [role="button"], summary, .uh-chip, .uscode-pdp__topt, .uscode-pdp__sopt, .uscode-pdp__lopt, .uscode-pdp__thumb, .uscode-pdp__drop) {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+:is(.btn, .uh-chip, .uscode-pdp__topt, .uscode-pdp__sopt, .uscode-pdp__lopt, .uscode-pdp__thumb, .uscode-cart__stepper button, .uh-dots button) {
+  transition: background-color var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease),
+              border-color var(--m-out) var(--m-ease), transform var(--m-press) var(--m-ease);
+}
+:is(.btn, .uh-chip, .uscode-pdp__thumb, .uscode-cart__stepper button):active { transform: translateY(1px) scale(.985); transition-duration: var(--m-press); }
+/* option tiles sit inside labels: the press shows on the tile */
+:is(.uscode-pdp__topt, .uscode-pdp__sopt, .uscode-pdp__lopt):active { transform: scale(.985); transition-duration: var(--m-press); }
+
+/* ------------------------------------------------------------ the hover (fine pointers only) */
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover { transform: translateY(-1px); transition-duration: var(--m-in); }
+  .btn:active { transform: translateY(1px) scale(.985); }
+
+  /* a card that leads somewhere lifts 2px and its border darkens a step; its photo zooms inside the frame */
+  .uh-tier { transition: transform var(--m-out) var(--m-ease), border-color var(--m-out) var(--m-ease), box-shadow var(--m-out) var(--m-ease); }
+  .uh-tier:hover {
+    transform: translateY(-2px);
+    border-color: var(--color-line-strong);
+    box-shadow: 0 14px 32px -18px rgb(31 30 28 / 0.28);
+    transition-duration: 180ms;
+  }
+  .uh-tier.is-feat:hover { border-color: var(--color-accent); }
+  .uh-tier .uh-frame img { transition: transform var(--m-image-out) var(--m-ease); }
+  .uh-tier:hover .uh-frame img { transform: scale(1.03); transition-duration: var(--m-image); }
+}
+
+/* text links in running copy and the footer: a faint rest line, the ink line draws left to right */
+:is(.uh-lede a, .uh-qa__a a, .uh-giftnote a, .uscode-footer__cols li a, .uscode-footer__bottom a, .uscode-pdp__accbody a, .uscode-support a) {
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(color-mix(in oklab, currentColor 40%, transparent), color-mix(in oklab, currentColor 40%, transparent));
+  background-repeat: no-repeat;
+  background-size: 0% 1px, 100% 1px;
+  background-position: right 0 bottom 0, 0 100%;
+  padding-bottom: 2px;
+  transition: background-size var(--m-out) var(--m-ease), color var(--m-out) var(--m-ease);
+}
+/* nav-like footer lists rest bare and draw on hover */
+:is(.uscode-footer__cols li a, .uscode-footer__bottom a):not(:hover, :focus-visible) { background-size: 0% 1px, 0% 1px; }
+:is(.uh-lede a, .uh-qa__a a, .uh-giftnote a, .uscode-footer__cols li a, .uscode-footer__bottom a, .uscode-pdp__accbody a, .uscode-support a):is(:hover, :focus-visible) {
+  background-size: 100% 1px, 100% 1px;
+  background-position: left 0 bottom 0, 0 100%;
+  transition-duration: var(--m-in);
+}
+
+/* ------------------------------------------------------------ material: floating bars */
+/* Content scrolls under them; the 2px ink rule on top is the brand's edge. */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  html .uh-sticky, html .uscode-pdp__sticky {
+    background: var(--m-material);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
+}
+/* they arrive on the entrance curve and leave the way they came, a little faster */
+html .uh-sticky, html .uscode-pdp__sticky { transition: transform var(--m-close) var(--m-ease); }
+html .uh-sticky.is-on, html .uscode-pdp__sticky.is-on { transition: transform var(--m-panel) var(--m-ease-enter); }
+
+/* ------------------------------------------------------------ material: sheets and dialogs */
+/* A sheet materialises (fade and settle, from the edge it is anchored to) over a dimmed, softened page,
+   and leaves along the same path. */
+:is(.uh-sg, .uscode-pdp__sg) {
+  transition: opacity var(--m-close) var(--m-ease), transform var(--m-close) var(--m-ease),
+              overlay var(--m-close) allow-discrete, display var(--m-close) allow-discrete;
+  opacity: 0;
+  transform: translateY(16px);
+}
+:is(.uh-sg, .uscode-pdp__sg)[open] {
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--m-panel);
+  transition-timing-function: var(--m-ease-enter);
+}
+@starting-style { :is(.uh-sg, .uscode-pdp__sg)[open] { opacity: 0; transform: translateY(16px); } }
+:is(.uh-sg, .uscode-pdp__sg)::backdrop {
+  background: var(--color-scrim);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition: opacity var(--m-panel) var(--m-ease), overlay var(--m-panel) allow-discrete, display var(--m-panel) allow-discrete;
+  opacity: 0;
+}
+:is(.uh-sg, .uscode-pdp__sg)[open]::backdrop { opacity: 1; }
+@starting-style { :is(.uh-sg, .uscode-pdp__sg)[open]::backdrop { opacity: 0; } }
+
+/* ------------------------------------------------------------ the hero's entrance */
+/* uscode-motion.js runs it once; this only holds the words (never the picture) for at most 700ms
+   while that script arrives, and settles the photograph from 1.05 inside its frame. Without script,
+   under reduced motion and in print the hero stands as written. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  html.m-enter:not(.m-enter-done) [data-enter]:not(.is-entering, .is-entered) [data-enter-text] { opacity: 0; }
+  html.m-enter.m-enter-done [data-enter]:not(.is-entering, .is-entered) [data-enter-text] { transition: opacity 400ms var(--m-ease); }
+  html.m-enter [data-enter]:not(.is-still) :is([data-enter-media], [data-enter-frame] > img) { transition: scale 1100ms var(--m-ease-enter); }
+  html.m-enter:not(.m-enter-done) [data-enter]:not(.is-entering, .is-entered) :is([data-enter-media], [data-enter-frame] > img) { scale: 1.05; }
+}
+[data-enter] .m-w { display: inline-block; overflow: clip; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+[data-enter] .m-w__in { display: inline-block; }
+
+/* ------------------------------------------------------------ reduced motion, transparency, contrast */
+@media (prefers-reduced-motion: reduce) {
+  :is(.btn, .uh-chip, .uscode-pdp__topt, .uscode-pdp__sopt, .uscode-pdp__lopt, .uscode-pdp__thumb, .uscode-cart__stepper button, .uh-tier):is(:hover, :active),
+  .uh-tier:hover .uh-frame img { transform: none !important; }
+  /* a press still shows, as a deeper tone */
+  .btn-primary:active { background: var(--color-accent-press); border-color: var(--color-accent-press); }
+  :is(.uh-sg, .uscode-pdp__sg), :is(.uh-sg, .uscode-pdp__sg)[open] { transform: none; }
+  html .uh-sticky, html .uscode-pdp__sticky, html .uh-sticky.is-on, html .uscode-pdp__sticky.is-on { transition: none; }
+  :is(.uh-lede a, .uh-qa__a a, .uh-giftnote a, .uscode-footer__cols li a, .uscode-footer__bottom a, .uscode-pdp__accbody a, .uscode-support a) { transition-property: color; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  html .uh-sticky, html .uscode-pdp__sticky { background: var(--color-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :is(.uh-sg, .uscode-pdp__sg)::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
+@media (prefers-contrast: more) {
+  html .uh-sticky, html .uscode-pdp__sticky { background: var(--color-bg); -webkit-backdrop-filter: none; backdrop-filter: none; }
+}
