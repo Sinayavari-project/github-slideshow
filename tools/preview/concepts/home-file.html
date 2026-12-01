@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>US CODE concept</title>
+<meta name="description" content="Homepage concept for US CODE in the File style: the style brief's techniques on US CODE's own tokens.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap" rel="stylesheet">
+<style>
+/* Concept only. US CODE tokens (brand/brand-tokens.md); the style brief supplies techniques, never its colours, fonts or copy. */
+:root{
+  --paper:#F2F2F2; --ink:#1F1E1C; --maroon:#582123; --maroon-light:#c6a9a8; --surface:#E8E7E4; --rule:#D8D6D1;
+  --muted:#504f4b; --subtle:#6c6a67;
+  --edge:clamp(16px,4.4vw,64px); --wrap:1280px;
+  --ease:cubic-bezier(.7,0,.2,1); --enter:cubic-bezier(.22,1,.36,1);
+  --font:"Archivo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:light}}
+*{box-sizing:border-box} html{scroll-behavior:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.55 var(--font);text-wrap:pretty;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--edge)}
+.display{font-family:var(--font);font-stretch:62.5%;font-variation-settings:"wdth" 62.5;font-weight:820;text-transform:uppercase;line-height:.86;letter-spacing:-.005em;word-spacing:.06em;margin:0}
+.label{font:500 12px/16px var(--font);letter-spacing:.14em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.hl{color:var(--maroon)} .dark .hl,.dark .num{color:var(--maroon-light)}
+.num{color:var(--maroon)}
+.paren{display:inline-block;white-space:nowrap;font:500 max(13px,.15em)/1 var(--font);font-stretch:100%;font-variation-settings:normal;letter-spacing:.14em;vertical-align:baseline;margin-left:.25em}
+.br::before{content:"[\00a0";content:"[\00a0" / ""} .br::after{content:"\00a0]";content:"\00a0]" / ""}
+.us{color:var(--maroon)} .dark .us{color:var(--maroon-light)}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 20px;border:2px solid var(--ink);font:700 14px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;background:transparent;color:var(--ink);cursor:pointer;transition:transform 90ms var(--ease),background-color 120ms ease;touch-action:manipulation}
+.btn--fill{background:var(--maroon);border-color:var(--maroon);color:var(--paper)}
+.btn:active{transform:translateY(1px) scale(.985)}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-1px)}.btn--fill:hover{background:color-mix(in oklab,var(--maroon) 84%,var(--ink))}}
+.tlink{min-height:48px;display:inline-flex;align-items:center;text-decoration:none;background:linear-gradient(currentColor,currentColor) no-repeat 0 calc(100% - 12px)/0% 2px;transition:background-size 150ms ease}
+.tlink:hover,.tlink:focus-visible{background-size:100% 2px;color:var(--maroon)}
+:focus-visible{outline:2px solid var(--maroon);outline-offset:2px}
+.dark{background:var(--ink);color:var(--paper)} .dark .btn{border-color:var(--paper);color:var(--paper)}
+.dark :focus-visible{outline-color:var(--maroon-light)}
+section{position:relative}
+.sechead{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-top:2px solid currentColor;margin-bottom:clamp(24px,4vw,56px)}
+
+/* header */
+.top{background:var(--ink);color:var(--paper);text-align:center;padding:10px 16px}
+header.site{position:sticky;top:0;z-index:20;background:color-mix(in oklab,var(--paper) 84%,transparent);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);border-bottom:2px solid var(--rule)}
+header.site .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:64px;gap:16px}
+header.site nav{display:flex;gap:22px} header.site nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.logo{display:inline-flex;align-items:center;gap:.6em;font:500 15px var(--font);letter-spacing:.3em;text-decoration:none;white-space:nowrap}
+.logo svg{width:26px;height:20px}
+.hright{display:flex;justify-content:flex-end;gap:22px;align-items:center}
+.freq{color:var(--subtle)}
+@media (max-width:820px){header.site nav,.freq{display:none} header.site .wrap{grid-template-columns:auto 1fr auto} .logo{grid-column:2;justify-self:center}}
+
+/* hero */
+.hero{min-height:calc(100svh - 100px);display:grid;grid-template-columns:minmax(0,6fr) minmax(0,7fr);grid-template-rows:auto 1fr;gap:clamp(16px,2vw,28px) clamp(28px,4vw,64px);padding:clamp(20px,2.6vw,36px) 0 clamp(28px,3vw,40px)}
+.hero .meta{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.hero .copy{align-self:end}
+.hero h1{font-size:clamp(54px,6.6vw,98px)}
+.rot{display:flex;align-items:center;gap:10px;margin-top:18px;color:var(--maroon)}
+.rot__win{height:16px;overflow:hidden;flex:none} .rot__list{display:grid;transition:transform 600ms var(--ease)} .rot__list span{height:16px;line-height:16px;white-space:nowrap}
+.rot__list .price{color:var(--ink)}
+.pause{width:28px;height:28px;display:grid;place-items:center;border:2px solid var(--rule);background:none;padding:0;cursor:pointer;color:var(--ink)} .pause svg{width:10px;height:10px;fill:currentColor}
+.hero .sub{color:var(--muted);max-width:40ch;margin:18px 0 0}
+.ctas{display:flex;gap:10px 22px;align-items:center;flex-wrap:wrap;margin-top:24px}
+.from{margin:12px 0 0}
+.trust{display:flex;flex-wrap:wrap;gap:6px 16px;list-style:none;margin:20px 0 0;padding:14px 0 0;border-top:2px solid var(--rule)}
+.split{position:relative;overflow:hidden;background:var(--surface);min-height:420px}
+.split img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.split .bw{filter:grayscale(1) contrast(1.08);clip-path:var(--tear)}
+.split .fringe{position:absolute;inset:0;background:var(--paper);clip-path:var(--fringe);filter:drop-shadow(-2px 0 2px rgb(31 30 28/.18))}
+.split svg.loop{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.loop path{fill:none;stroke:var(--maroon);stroke-width:11;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.1s var(--ease) .7s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+:root{--tear:polygon(53.2% 0%,51.35% 3.95%,52.07% 6.69%,53.39% 10.17%,50.87% 13.56%,52.2% 16.62%,52.89% 21.16%,52% 24.42%,53.16% 27.44%,53.15% 30.33%,52.33% 34.23%,51.16% 38.38%,54.57% 42.72%,53.61% 46.99%,50.41% 49.33%,54.78% 53.41%,50.49% 57.93%,50.73% 61.43%,51.77% 64.69%,53.71% 68.43%,51.62% 70.7%,54.25% 75%,51.32% 79.44%,50.81% 82.42%,52.25% 85.34%,53.25% 88.44%,52.44% 90.88%,54.38% 95.22%,50.51% 97.81%,52.7% 100%,100% 100%,100% 0%);
+  --fringe:polygon(52.3% 0%,50.45% 3.95%,51.17% 6.69%,52.49% 10.17%,49.97% 13.56%,51.3% 16.62%,51.99% 21.16%,51.1% 24.42%,52.26% 27.44%,52.25% 30.33%,51.43% 34.23%,50.26% 38.38%,53.67% 42.72%,52.71% 46.99%,49.51% 49.33%,53.88% 53.41%,49.59% 57.93%,49.83% 61.43%,50.87% 64.69%,52.81% 68.43%,50.72% 70.7%,53.35% 75%,50.42% 79.44%,49.91% 82.42%,51.35% 85.34%,52.35% 88.44%,51.54% 90.88%,53.48% 95.22%,49.61% 97.81%,51.8% 100%,100% 100%,100% 0%)}
+@media (max-width:860px){.hero{grid-template-columns:1fr;grid-template-rows:auto auto minmax(300px,1fr)} .hero h1{font-size:clamp(50px,15vw,84px)} .hero .meta>span:last-child{display:none} .split img{object-position:50% 22%} .split svg.loop{display:none} .pause{width:44px;height:44px}}
+
+/* torn horizontal edges for dark bands */
+.tear-top,.tear-bot{position:absolute;left:0;right:0;height:18px;background:var(--paper);z-index:2;pointer-events:none}
+.tear-top{top:-1px;clip-path:polygon(0 0,100% 0,100% 40%,96% 70%,92% 35%,87% 80%,83% 45%,78% 75%,73% 30%,68% 85%,63% 50%,58% 70%,54% 25%,49% 80%,45% 40%,40% 65%,35% 30%,31% 85%,26% 50%,21% 70%,17% 35%,12% 80%,8% 45%,4% 65%,0 35%)}
+.tear-bot{bottom:-1px;clip-path:polygon(0 100%,100% 100%,100% 60%,95% 30%,91% 65%,86% 20%,82% 55%,77% 25%,72% 70%,67% 15%,62% 50%,58% 30%,53% 75%,48% 20%,44% 60%,39% 35%,34% 70%,30% 15%,25% 50%,20% 30%,16% 65%,11% 20%,7% 55%,3% 35%,0 65%)}
+
+/* tiers */
+.tiers{padding:clamp(72px,10vw,150px) 0}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tier{position:relative;border:2px solid var(--rule);background:#fff;display:flex;flex-direction:column;transition:transform 180ms var(--ease),border-color 120ms}
+@media (hover:hover) and (pointer:fine){.tier:hover{transform:translateY(-2px);border-color:var(--ink)} .tier:hover img{transform:scale(1.03)}}
+.tier.feat{border-color:var(--ink)}
+.tier .ph{aspect-ratio:4/5;overflow:hidden;background:var(--surface)} .tier .ph img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--enter)}
+.badge{position:absolute;top:18px;left:-8px;z-index:2;color:var(--paper);transform:rotate(-2deg);width:150px;height:46px;display:grid;place-items:center}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;fill:var(--ink)}
+.badge span{position:relative;font-family:var(--font);font-stretch:62.5%;font-variation-settings:"wdth" 62.5;font-weight:820;font-size:20px;letter-spacing:.04em;text-transform:uppercase}
+.tier .body{padding:20px 20px 24px;display:flex;flex-direction:column;gap:12px;flex:1}
+.tier h3{font-size:clamp(40px,4.2vw,64px)}
+.tier .price{font:500 15px var(--font);letter-spacing:.12em}
+.tier p{margin:0;color:var(--muted);font-size:15px}
+.tier ul{list-style:none;padding:12px 0 0;margin:0;border-top:2px solid var(--rule);display:grid;gap:6px}
+.tier .btn{margin-top:auto;justify-content:center}
+@media (max-width:860px){.tgrid{grid-template-columns:1fr}}
+
+/* pairs (dark) */
+.pairs{padding:clamp(80px,11vw,160px) 0}
+.pgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,64px);align-items:end}
+.pairs .ph{aspect-ratio:9/8;overflow:hidden;position:relative} .pairs .ph img{width:100%;height:100%;object-fit:cover}
+.pairs h2{font-size:clamp(64px,9vw,148px)}
+.plist{list-style:none;margin:28px 0 0;padding:0;border-top:2px solid color-mix(in oklab,var(--paper) 30%,transparent)}
+.plist li{display:flex;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:2px solid color-mix(in oklab,var(--paper) 30%,transparent)}
+.plist .save{color:var(--maroon-light)}
+@media (max-width:860px){.pgrid{grid-template-columns:1fr}}
+
+/* how */
+.how{padding:clamp(72px,10vw,150px) 0}
+.hsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);counter-reset:s}
+.hstep .ph{aspect-ratio:4/5;overflow:hidden;background:var(--surface);margin-bottom:18px} .hstep .ph img{width:100%;height:100%;object-fit:cover}
+.hstep h3{font-size:clamp(34px,3.6vw,56px)}
+.hstep p{color:var(--muted);margin:10px 0 0;max-width:34ch}
+.arrow{display:block;height:28px;margin:0 0 10px}
+.arrow path{fill:none;stroke:var(--maroon);stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s var(--ease)}
+.how.is-in .arrow path{stroke-dashoffset:0}
+@media (max-width:860px){.hsteps{grid-template-columns:1fr} .hstep .ph{aspect-ratio:16/10}}
+
+/* manifesto */
+.mani{padding:clamp(72px,10vw,150px) 0}
+.mgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);align-items:center}
+.mani .ph{position:relative;aspect-ratio:4/5;overflow:hidden} .mani .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.mani .note{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mani .note path{fill:none;stroke:var(--paper);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.mani .note text{font:500 18px var(--font);letter-spacing:.14em;fill:var(--paper)}
+.mani blockquote{margin:0;font:500 clamp(22px,2.4vw,34px)/1.25 var(--font);letter-spacing:-.01em;text-transform:uppercase;max-width:22ch}
+.mani h2{font-size:clamp(72px,10vw,168px);margin-top:28px}
+.icons{display:flex;gap:14px;margin-top:28px;flex-wrap:wrap}
+.icons span{width:64px;height:64px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-align:center;font:500 10px/1.1 var(--font);letter-spacing:.1em;text-transform:uppercase}
+@media (max-width:860px){.mgrid{grid-template-columns:1fr}}
+
+/* film: an eye that opens as you scroll */
+.film{height:220svh}
+.film .stage{position:sticky;top:0;height:100svh;display:grid;place-items:center;overflow:hidden}
+.film .eye{position:absolute;inset:0;--o:0;clip-path:ellipse(calc(18% + var(--o)*70%) calc(1.5% + var(--o)*78%) at 50% 52%)}
+.film .eye img{width:100%;height:100%;object-fit:cover}
+.film .cap{position:relative;z-index:2;text-align:center;pointer-events:none;mix-blend-mode:difference;color:#fff}
+.film h2{font-size:clamp(64px,11vw,190px)}
+.film .tip{position:absolute;bottom:28px;left:0;right:0;text-align:center;z-index:2;color:var(--maroon-light)}
+@media (prefers-reduced-motion:reduce){.film{height:auto}.film .stage{position:relative}.film .eye{clip-path:none;position:relative;height:100svh}.film .cap{position:absolute}}
+
+/* footer */
+footer{position:relative;padding:clamp(72px,9vw,130px) 0 28px}
+.fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+footer ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:4px}
+footer ul a{text-decoration:none;min-height:32px;display:inline-flex;align-items:center}
+footer ul a:hover{color:var(--maroon-light)}
+.sub label{display:block}
+.sub .field{display:flex;border-bottom:2px solid var(--paper);margin-top:12px}
+.sub input{flex:1;min-width:0;border:0;background:transparent;color:var(--paper);font:400 16px var(--font);padding:12px 0;outline:none}
+.sub input::placeholder{color:color-mix(in oklab,var(--paper) 62%,transparent)}
+.sub button{background:none;border:0;color:var(--paper);cursor:pointer;min-height:48px}
+.knock{font-size:clamp(110px,24vw,360px);line-height:.78;margin:clamp(48px,7vw,96px) 0 20px;background:url("https://cdn.shopify.com/s/files/1/0842/8696/3940/files/uscode-packaging-black.webp?width=2000") 50% 60%/cover;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px color-mix(in oklab,var(--paper) 25%,transparent)}
+.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:14px;border-top:2px solid color-mix(in oklab,var(--paper) 30%,transparent)}
+@media (max-width:860px){.fgrid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.loop path,.arrow path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<div class="top label">Drop 01 · 300 numbered pieces · no restock</div>
+<header class="site">
+  <div class="wrap">
+    <nav class="label" aria-label="Main"><a href="#tiers">Shop</a><a href="#pairs">Pairs</a><a href="#how">How it works</a></nav>
+    <a class="logo" href="#" aria-label="US CODE home"><svg viewBox="0 -1 28 22" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 13c3.5-5 7.5-7.5 12-7.5s8.5 2.5 12 7.5c-3.5 5-7.5 7.5-12 7.5S5.5 18 2 13z"/><circle cx="14" cy="13" r="3" fill="currentColor" stroke="none"/><path d="M14 5.5V1M9 6.3L7.3 2.2M19 6.3l1.7-4.1M4.8 8.6L2.2 5.4M23.2 8.6l2.6-3.2"/></g></svg>US CODE</a>
+    <div class="hright label"><span class="freq">[ 13.56 MHz ]</span><a href="#" class="br" style="text-decoration:none">Cart 0</a></div>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+  <section class="hero" aria-labelledby="h">
+    <div class="meta label"><span><span class="num">01.</span> For your eyes only</span><span>(Drop 01) (001–300) (13.56 MHz)</span></div>
+    <div class="copy">
+      <h1 class="display" id="h">A T-shirt that plays back your <span class="hl">memory</span></h1>
+      <div class="rot label"><span class="sr">For your eyes only, Essential 229 AED, Memory 299 AED, Signature 449 AED</span>
+        <span class="rot__win" aria-hidden="true"><span class="rot__list" id="rot"><span>For your eyes only</span><span>Essential <b class="price">229<span class="us">_</span>AED</b></span><span>Memory <b class="price">299<span class="us">_</span>AED</b></span><span>Signature <b class="price">449<span class="us">_</span>AED</b></span></span></span>
+        <button class="pause" id="pause" type="button" aria-label="Pause the changing line"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg></button></div>
+      <p class="sub">Real eyes printed on the back, a chip behind the chest logo. Tap it with any phone and the photo, voice note or video you chose <span class="hl">plays</span>.</p>
+      <div class="ctas"><a class="btn btn--fill" href="#tiers"><span class="br">Shop the drop</span></a><a class="tlink label" href="#how"><span class="br">See how it works</span></a></div>
+      <p class="from label">From 229<span class="us">_</span>AED</p>
+      <ul class="trust label"><li>(No app needed)</li><li>(Washable chip)</li><li>(Ships worldwide)</li></ul>
+    </div>
+    <div class="split">
+      <img src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/hf_20260924_105059_68b42a8d-3f01-437b-a114-e043c54af872_25961eb2-83ba-4471-9a3c-0391b8cc768c.png?width=1400" alt="A man on rocks by the sea, back turned, wearing the white memory tee with the split eye print">
+      <span class="fringe" aria-hidden="true"></span>
+      <img class="bw" src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/hf_20260924_105059_68b42a8d-3f01-437b-a114-e043c54af872_25961eb2-83ba-4471-9a3c-0391b8cc768c.png?width=1400" alt="">
+      <svg class="loop" viewBox="0 0 1360 2048" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path pathLength="1" d="M 560 690 C 330 668 196 806 214 992 C 232 1188 400 1296 584 1288 C 782 1278 878 1140 858 958 C 840 790 706 672 544 694 C 472 704 422 728 396 756"/></svg>
+    </div>
+  </section>
+</div>
+
+<section class="tiers" id="tiers" aria-labelledby="t">
+  <div class="wrap">
+    <div class="sechead label"><span><span class="num">02.</span> The tiers</span><span>(Single tee) (S) (M) (L) (XL)</span></div>
+    <h2 class="sr" id="t">Memory tee tiers and prices</h2>
+    <div class="tgrid">
+      <article class="tier">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/IMG_7903.png?width=900" alt="White memory tee, front and back" loading="lazy"></div>
+        <div class="body"><h3 class="display">Essential<span class="paren">(One photo)</span></h3><div class="price">229<span class="us">_</span>AED</div>
+          <p>The tee, the Drop 01 eye print, and a chip that opens one photo.</p>
+          <ul class="label"><li>(01) Eye print on the back</li><li>(02) NFC chip, one photo</li><li>(03) 260gsm oversized</li></ul>
+          <a class="btn" href="#"><span class="br">Choose Essential</span></a></div>
+      </article>
+      <article class="tier feat">
+        <div class="badge" aria-hidden="false"><svg viewBox="0 0 150 46" aria-hidden="true"><path d="M6 10 C 30 2 90 4 146 8 C 149 18 147 30 143 40 C 100 46 40 44 4 38 C 1 28 2 18 6 10 Z"/></svg><span>Our pick</span></div>
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/hf_20260924_110249_54437a3b-b54a-464a-a092-2bed1523e6bf_a5bb0ec5-e97a-4764-9185-981d715768c3.png?width=900" alt="Black memory tee, front and back" loading="lazy"></div>
+        <div class="body"><h3 class="display">Memory<span class="paren">(Voice &amp; video)</span></h3><div class="price">299<span class="us">_</span>AED</div>
+          <p>Everything in Essential, with a voice note or video they can <span class="hl">play back</span>.</p>
+          <ul class="label"><li>(01) Voice or video, 1 to 2 min</li><li>(02) Numbered, verified print</li><li>(03) Change it anytime</li></ul>
+          <a class="btn btn--fill" href="#"><span class="br">Choose Memory</span></a></div>
+      </article>
+      <article class="tier">
+        <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/hf_20260923_211244_c30ae8b5-cb5f-435a-a437-1ec4dc04a92e_c1d82aa8-dff9-430e-8c84-9aa8b5e1263d.png?width=900" alt="Back view of a tee printed with a personalised split eye portrait" loading="lazy"></div>
+        <div class="body"><h3 class="display">Signature<span class="paren">(Your story)</span></h3><div class="price">449<span class="us">_</span>AED</div>
+          <p>A back print made from <span class="hl">your own eyes</span>. Printed once, for you alone.</p>
+          <ul class="label"><li>(01) Custom back print</li><li>(02) Video up to 5 min</li><li>(03) Boxed with certificate</li></ul>
+          <a class="btn" href="#"><span class="br">Choose Signature</span></a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="pairs dark" id="pairs" aria-labelledby="p">
+  <span class="tear-top" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="sechead label"><span><span class="num">03.</span> Pairs</span><span>(Two sizes) (One code)</span></div>
+    <div class="pgrid">
+      <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/hf_20260923_210108_3bbbc10d-6356-4239-84a9-8d8ca1c9dd6f_2f0f9690-0f8d-4dc5-a800-cc1f236682e3.png?width=1400" alt="A couple in matching white memory tees" loading="lazy"></div>
+      <div>
+        <h2 class="display" id="p">Two shirts. One <span class="hl">code</span>.</h2>
+        <p style="margin:18px 0 0;max-width:38ch;color:color-mix(in oklab,var(--paper) 82%,transparent)">One of you wears it. The other left something inside it. Each tee takes its own size; both open the same memory.</p>
+        <ul class="plist label">
+          <li><span>Essential pair</span><span>419<span class="us">_</span>AED <span class="save">(save 39)</span></span></li>
+          <li><span>Memory pair</span><span>549<span class="us">_</span>AED <span class="save">(save 49)</span></span></li>
+          <li><span>Signature pair</span><span>849<span class="us">_</span>AED <span class="save">(save 49)</span></span></li>
+        </ul>
+        <div class="ctas"><a class="btn" href="#"><span class="br">Shop pairs</span></a></div>
+      </div>
+    </div>
+  </div>
+  <span class="tear-bot" aria-hidden="true"></span>
+</section>
+
+<section class="how" id="how" aria-labelledby="hw">
+  <div class="wrap">
+    <div class="sechead label"><span><span class="num">04.</span> How it works</span><span>(No app) (Any phone)</span></div>
+    <h2 class="sr" id="hw">How the memory tee works</h2>
+    <div class="hsteps">
+      <div class="hstep"><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/hf_20260923_211617_5c22d523-25e5-4435-a671-2bfd4ebd7933_11cb2c02-d563-485d-8cec-1664a31792ff.png?width=900" alt="White tee flat lay, front and back" loading="lazy"></div>
+        <svg class="arrow" viewBox="0 0 120 28" aria-hidden="true"><path pathLength="1" d="M4 18 C 30 6 62 26 100 12 M 88 6 L 102 12 L 92 22"/></svg>
+        <h3 class="display"><span class="num">(01)</span> Pick your tier</h3><p>Essential holds a photo, Memory a voice note or video, Signature prints your own eyes.</p></div>
+      <div class="hstep"><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/uscode-veil-back.webp?width=900" alt="Back of the Veil tee with a blurred eye print" loading="lazy"></div>
+        <svg class="arrow" viewBox="0 0 120 28" aria-hidden="true"><path pathLength="1" d="M4 14 C 34 24 70 4 100 16 M 88 8 L 102 16 L 90 24"/></svg>
+        <h3 class="display"><span class="num">(02)</span> Add your memory</h3><p>After checkout, upload what the chip should open. Change it whenever you like.</p></div>
+      <div class="hstep"><div class="ph"><img src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/hf_20260924_110134_caf901d8-eb11-4654-84e8-7272ef1823be_39d5f456-8464-4182-88e3-5145de85ee20.png?width=900" alt="A phone held to the chest logo of a black tee, a video playing" loading="lazy"></div>
+        <svg class="arrow" viewBox="0 0 120 28" aria-hidden="true"><path pathLength="1" d="M6 20 C 18 4 40 4 52 14 C 64 24 84 22 96 8 M 84 6 L 98 8 L 94 20"/></svg>
+        <h3 class="display"><span class="num">(03)</span> Tap to open</h3><p>Hold any phone to the chest logo. It opens in the browser, only for the people you share it with.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="mani" aria-labelledby="m">
+  <div class="wrap">
+    <div class="sechead label"><span><span class="num">05.</span> Manifesto</span><span>(Private) (By design)</span></div>
+    <div class="mgrid">
+      <div class="ph"><img src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/hf_20260924_110147_2fa449da-2e12-4407-a528-b0e7a21d2704_2a6b8429-0f92-4950-a80e-3f90129400ad.png?width=1200" alt="Back view of a man in the black memory tee with a two-eye print" loading="lazy">
+        <svg class="note" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M70 92 C 120 70 170 74 214 98 M 214 98 C 232 108 240 128 236 146"/><path d="M236 146 L 226 136 M 236 146 L 246 134"/><text x="52" y="78">MINE</text><path d="M300 380 C 318 360 350 362 352 386 C 354 410 320 420 304 404 C 296 396 298 386 306 380"/></svg></div>
+      <div>
+        <blockquote>A memory you can <span class="hl">wear</span>. A story only <span class="hl">one person</span> can open.</blockquote>
+        <h2 class="display" id="m">Private<span class="paren">(By design)</span></h2>
+        <div class="icons" aria-label="What every tee has"><span>NFC<br>chip</span><span>Wash<br>cold</span><span>No.<br>001–300</span><span>For your<br>eyes</span></div>
+        <div class="ctas"><a class="tlink label" href="#"><span class="br">Read our story</span></a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="film dark" id="film" aria-labelledby="f">
+  <div class="stage">
+    <div class="eye" id="eye"><img src="https://cdn.shopify.com/s/files/1/0842/8696/3940/files/hf_20260927_200120_b2df76d1-1115-423b-aa90-4cf682bdfcfa.png?width=1800" alt="A phone held to a black tee in low light, a couple on its screen" loading="lazy"></div>
+    <div class="cap"><span class="label">06. Film</span><h2 class="display" id="f">A love in motion</h2></div>
+    <p class="tip label">Tip: scroll to open your eyes</p>
+  </div>
+</section>
+</main>
+
+<footer class="dark" aria-labelledby="ft">
+  <span class="tear-top" aria-hidden="true"></span>
+  <div class="wrap">
+    <h2 class="sr" id="ft">US CODE</h2>
+    <div class="fgrid">
+      <div><span class="label" style="color:var(--maroon-light)">(Shop)</span><ul class="label"><li><a href="#">Essential</a></li><li><a href="#">Memory</a></li><li><a href="#">Signature</a></li><li><a href="#">Pairs</a></li></ul></div>
+      <div><span class="label" style="color:var(--maroon-light)">(Info)</span><ul class="label"><li><a href="#">Verify a piece</a></li><li><a href="#">FAQ</a></li><li><a href="#">Shipping</a></li><li><a href="mailto:support@theuscode.com">support@theuscode.com</a></li></ul></div>
+      <form class="sub" onsubmit="event.preventDefault();this.querySelector('p').hidden=false">
+        <label class="display" for="em" style="font-size:clamp(40px,4vw,60px)">Subscribe<span class="paren">(Love letters)</span></label>
+        <div class="field"><input id="em" type="email" required placeholder="Your email" autocomplete="email"><button class="label" type="submit"><span class="br">Send</span></button></div>
+        <p class="label" role="status" hidden style="color:var(--maroon-light)">(Noted) One email when Drop 02 opens.</p>
+      </form>
+    </div>
+    <p class="display knock" aria-hidden="true">US CODE</p>
+    <div class="legal label"><span>©2026_US CODE</span><span>(Privacy) (Terms) (Refunds)</span></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // the changing line, with a pause control
+  const list = document.getElementById('rot'), btn = document.getElementById('pause');
+  let i = 0, paused = reduce, t = 0;
+  const run = () => { clearInterval(t); if (!paused) t = setInterval(() => { i = (i + 1) % list.children.length; list.style.transform = `translateY(${-i * 16}px)`; }, 2800); };
+  btn.addEventListener('click', () => { paused = !paused; btn.setAttribute('aria-label', paused ? 'Play the changing line' : 'Pause the changing line'); run(); });
+  if (reduce) btn.hidden = true; run();
+  // the arrows between the steps draw once on entry
+  const how = document.getElementById('how');
+  new IntersectionObserver((es, o) => { if (es[0].isIntersecting) { how.classList.add('is-in'); o.disconnect(); } }, { threshold: .3 }).observe(how);
+  // the eye opens with the scroll, inside its own section
+  const film = document.getElementById('film'), eye = document.getElementById('eye');
+  if (!reduce) {
+    let raf = 0;
+    const tick = () => { raf = 0; const r = film.getBoundingClientRect(); const p = Math.min(1, Math.max(0, -r.top / (r.height - innerHeight))); eye.style.setProperty('--o', (p * p * (3 - 2 * p)).toFixed(3)); };
+    addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true }); tick();
+  }
+})();
+</script>
+</body>
+</html>

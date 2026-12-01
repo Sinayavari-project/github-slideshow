@@ -1,3 +1,4 @@
 node_modules/
 out/
 store-photos/
+concepts/*.png
