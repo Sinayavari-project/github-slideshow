@@ -1,0 +1,11 @@
+{%- doc -%}
+  A price in the brand's file style, e.g. 229_AED. Always pass a live price (a variant or product
+  price in cents); never a typed amount. The currency is the shopper's.
+  @param {number} price - Price in cents
+  @param {string} [prefix] - Words before it, e.g. 'From'
+{%- enddoc -%}
+{%- liquid
+  assign amount = price | money_without_currency | remove: '.00'
+  assign code = cart.currency.iso_code | default: shop.currency
+-%}
+<span class="u-price">{% if prefix != blank %}{{ prefix }} {% endif %}{{ amount }}<span class="u-price__us" aria-hidden="true">_</span><span class="visually-hidden"> </span>{{ code }}</span>

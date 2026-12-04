@@ -1,0 +1,208 @@
+{{ 'uscode-home.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'uscode-home.js' | asset_url }}" defer></script>
+
+{%- liquid
+  assign cta_label = section.settings.cta_label
+  assign pp = section.settings.price_product
+  if pp != blank
+    assign from_price = pp.price_min | money
+  endif
+  capture sold
+    render 'uscode-drop-sold', collection: section.settings.drop_collection
+  endcapture
+  assign sold = sold | strip | plus: 0
+
+  # tier option of the price product, for [Tier] price tokens in the rotating line
+  assign tier_idx = -1
+  if pp != blank
+    for option in pp.options_with_values
+      assign on = option.name | downcase
+      if on == 'tier'
+        assign tier_idx = forloop.index0
+      endif
+    endfor
+  endif
+  assign rot_lines = section.settings.rotate | newline_to_br | split: '<br />'
+-%}
+
+<div class="uh" data-section="{{ section.id }}">
+  <div class="uh-wrap">
+    <section class="uh-hero{% if section.settings.style == 'file' %} uh-hero--file{% endif %}" aria-label="{{ section.settings.heading | remove: '*' | strip_html | escape }}" data-enter>
+      {%- if section.settings.style == 'file' and section.settings.meta_left != blank or section.settings.style == 'file' and section.settings.meta_right != blank -%}
+        <div class="uh-hero__meta u-label" data-enter-text>
+          <span>{% render 'uscode-hl', text: section.settings.meta_left %}</span>
+          <span>{{ section.settings.meta_right | escape }}</span>
+        </div>
+      {%- endif -%}
+      <div class="uh-hero__copy">
+        {%- if section.settings.eyebrow != blank and section.settings.style != 'file' -%}<span class="uh-eyebrow" data-enter-text>{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h1 class="uh-h1{% if section.settings.style == 'file' %} u-display{% endif %}">{% render 'uscode-hl', text: section.settings.heading %}</h1>
+        {%- if section.settings.style == 'file' and rot_lines.size > 0 and section.settings.rotate != blank -%}
+          {%- capture rot_items -%}
+            {%- for line in rot_lines -%}
+              {%- liquid
+                assign l = line | strip
+                assign tok = ''
+                if l contains '['
+                  assign tok = l | split: '[' | last | split: ']' | first
+                  assign before = l | split: '[' | first
+                endif
+              -%}
+              {%- if l != blank -%}
+                <span class="uh-rot__item">
+                  {%- if tok != blank and tier_idx >= 0 -%}
+                    {%- assign low = -1 -%}
+                    {%- for v in pp.variants -%}{%- if v.options[tier_idx] == tok -%}{%- if low < 0 or v.price < low -%}{%- assign low = v.price -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+                    {{ before | escape }}{% if low >= 0 %}{% render 'uscode-price', price: low %}{% else %}{{ tok | escape }}{% endif %}
+                  {%- else -%}
+                    {{ l | remove: '[' | remove: ']' | escape }}
+                  {%- endif -%}
+                </span>
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- assign rot_plain = rot_items | replace: '</span><span class="uh-rot__item">', '</span>, <span class="uh-rot__item">' | strip_html | replace: '_', '' | strip -%}
+          <div class="uh-rot u-label" data-uh-rot data-enter-text>
+            <span class="visually-hidden">{{ rot_plain }}</span>
+            <span class="uh-rot__win" aria-hidden="true">
+              <span class="uh-rot__list">{{ rot_items }}</span>
+            </span>
+            <button type="button" class="uh-rot__pause" data-uh-rot-pause aria-label="Pause the changing line" hidden>
+              <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>
+            </button>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.subheading != blank -%}<p class="uh-hero__sub" data-enter-text>{% render 'uscode-hl', text: section.settings.subheading %}</p>{%- endif -%}
+        <div class="uh-ctas" data-uh-sticky-anchor data-enter-text>
+          {%- if section.settings.cta_label != blank -%}
+            <a class="btn btn-primary" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"><span{% if section.settings.style == 'file' %} class="u-br"{% endif %}>{{ cta_label }}</span></a>
+          {%- endif -%}
+          {%- if section.settings.cta2_label != blank -%}
+            <a class="{% if section.settings.style == 'file' %}uh-textlink u-label{% else %}btn btn-ghost{% endif %}" href="{{ section.settings.cta2_link | default: '#how' }}"><span{% if section.settings.style == 'file' %} class="u-br"{% endif %}>{{ section.settings.cta2_label }}</span></a>
+          {%- endif -%}
+        </div>
+        {%- if from_price -%}
+          {%- if section.settings.style == 'file' -%}
+            <p class="uh-from u-label" data-enter-text>{% render 'uscode-price', price: pp.price_min, prefix: 'From' %}</p>
+          {%- else -%}
+            <p class="uh-from" data-enter-text>From {{ from_price }}</p>
+          {%- endif -%}
+        {%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <ul class="uh-trustrow{% if section.settings.style == 'file' %} u-label{% endif %}" role="list" data-enter-text>
+            {%- for block in section.blocks -%}
+              <li {{ block.shopify_attributes }}>{% if section.settings.style == 'file' %}({{ block.settings.text | escape }}){% else %}{% render 'uscode-icon', name: block.settings.icon %}{{ block.settings.text }}{% endif %}</li>
+            {%- endfor -%}
+          </ul>
+        {%- endif -%}
+      </div>
+      <div class="uh-herofig{% if section.settings.numeral == blank %} uh-herofig--nonum{% endif %}">
+        {%- if section.settings.numeral != blank -%}
+          <span class="uh-numeral" aria-hidden="true">{{ section.settings.numeral }}</span>
+        {%- endif -%}
+        <figure class="uh-shot">
+          <div class="uh-frame{% if section.settings.style == 'file' and section.settings.split %} uh-frame--split{% endif %}" data-enter-frame>
+            {%- if section.settings.image != blank -%}
+              {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', fetchpriority: 'high', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 861px) 56vw, 100vw' }}
+              {%- if section.settings.style == 'file' and section.settings.split -%}
+                {%- comment -%} The torn seam: a paper fringe, then the same photograph in black and white. {%- endcomment -%}
+                <span class="uh-tear" aria-hidden="true"></span>
+                {{ section.settings.image | image_url: width: 1400 | image_tag: loading: 'eager', class: 'uh-split__bw', alt: '', widths: '480, 720, 960, 1200, 1400', sizes: '(min-width: 861px) 56vw, 100vw' }}
+              {%- endif -%}
+              {%- if section.settings.style == 'file' and section.settings.doodle -%}
+                <svg class="uh-doodle" viewBox="0 0 1360 2048" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+                  <path class="uh-doodle__loop" pathLength="1" d="{{ section.settings.doodle_path | default: 'M 560 690 C 330 668 196 806 214 992 C 232 1188 400 1296 584 1288 C 782 1278 878 1140 858 958 C 840 790 706 672 544 694 C 472 704 422 728 396 756' }}"/>
+                </svg>
+              {%- endif -%}
+            {%- else -%}
+              {{ 'product-apparel-1' | placeholder_svg_tag }}
+            {%- endif -%}
+          </div>
+          {%- if section.settings.caption != blank -%}<figcaption>{{ section.settings.caption }}</figcaption>{%- endif -%}
+        </figure>
+        {%- if section.settings.inset_video != blank or section.settings.inset_video_url != blank or section.settings.inset_image != blank -%}
+          <div class="uh-inset">
+            {%- if section.settings.inset_video != blank or section.settings.inset_video_url != blank -%}
+              {% render 'uscode-video', video: section.settings.inset_video, url: section.settings.inset_video_url, poster: section.settings.inset_image, attrs: 'muted loop playsinline data-uh-autoplay', size: 'small', poster_width: 400, preload: 'none', label: section.settings.inset_label %}
+            {%- else -%}
+              {{ section.settings.inset_image | image_url: width: 400 | image_tag: loading: 'lazy' }}
+            {%- endif -%}
+            {%- if section.settings.inset_label != blank -%}<p><i></i>{{ section.settings.inset_label }}</p>{%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+    </section>
+  </div>
+
+  {%- if section.settings.sticky_bar -%}
+    <div class="uh-sticky" data-uh-sticky inert>
+      {%- if section.settings.style == 'file' -%}
+        <p class="u-label"><b>{{ section.settings.sticky_title | escape }}</b>{% if from_price %}{% render 'uscode-price', price: pp.price_min, prefix: 'From' %}{% endif %}{% if sold >= 0 %} · {{ sold }} sold{% endif %}</p>
+        <a class="btn btn-primary uh-sticky__btn" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}"><span class="u-br">{{ section.settings.sticky_button }}</span></a>
+      {%- else -%}
+      <p><b>{{ section.settings.sticky_title }}{% if from_price %} · from {{ from_price }}{% endif %}</b>{% if sold >= 0 %}<span>{{ sold }} sold</span>{% endif %}</p>
+      <a class="btn btn-primary" href="{{ section.settings.cta_link | default: routes.all_products_collection_url }}">{{ section.settings.sticky_button }}</a>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "US CODE hero (v3)",
+  "tag": "div",
+  "class": "section-uh-hero",
+  "settings": [
+    { "type": "select", "id": "style", "label": "Style", "options": [
+      { "value": "classic", "label": "Classic" },
+      { "value": "file", "label": "File: giant condensed type, labels, torn photo" }
+    ], "default": "classic" },
+    { "type": "text", "id": "meta_left", "label": "File label, left", "default": "*01.* For your eyes only", "info": "File style. Words between *asterisks* take the accent colour." },
+    { "type": "text", "id": "meta_right", "label": "File label, right", "default": "(Drop 01) (001–300) (13.56 MHz)" },
+    { "type": "textarea", "id": "rotate", "label": "Changing line", "info": "File style. One phrase per line; it changes every few seconds and has a pause button. [Essential] shows that tier's live price." },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Drop 01 · For your eyes only" },
+    { "type": "textarea", "id": "heading", "label": "Heading", "default": "A tee that remembers you.", "info": "Words between *asterisks* take the accent colour." },
+    { "type": "textarea", "id": "subheading", "label": "Text", "default": "Real eyes printed on the back. A private memory in the chest. Tap it with any phone and it plays." },
+    { "type": "text", "id": "cta_label", "label": "Button", "default": "Shop the drop" },
+    { "type": "url", "id": "cta_link", "label": "Button link" },
+    { "type": "product", "id": "price_product", "label": "Show \"From\" price of", "info": "Shows the product's lowest price under the buttons, in the shopper's currency." },
+    { "type": "text", "id": "cta2_label", "label": "Second button", "default": "See how it works" },
+    { "type": "url", "id": "cta2_link", "label": "Second button link", "info": "Defaults to #how (the How it works section)." },
+    { "type": "header", "content": "Media" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "split", "label": "Tear the photo: colour left, black and white right", "default": true, "info": "File style." },
+    { "type": "checkbox", "id": "doodle", "label": "Draw a loop around the print", "default": false, "info": "File style, wide screens. Drawn once as the hero enters." },
+    { "type": "text", "id": "doodle_path", "label": "Loop path (advanced)", "info": "SVG path in the photograph's own pixel space. Leave blank for the default loop." },
+    { "type": "text", "id": "caption", "label": "Caption" },
+    { "type": "text", "id": "numeral", "label": "Background numeral", "default": "01" },
+    { "type": "video", "id": "inset_video", "label": "Inset video", "info": "Pick a video from Shopify Files." },
+    { "type": "text", "id": "inset_video_url", "label": "Or inset video link", "info": "A full video link, or a theme asset filename. Used when no video is picked above." },
+    { "type": "image_picker", "id": "inset_image", "label": "Inset poster image" },
+    { "type": "text", "id": "inset_label", "label": "Inset label", "default": "Tap → memory plays" },
+    { "type": "header", "content": "Sticky bar on phones" },
+    { "type": "checkbox", "id": "sticky_bar", "label": "Show", "default": true },
+    { "type": "text", "id": "sticky_title", "label": "Title", "default": "Drop 01" },
+    { "type": "text", "id": "sticky_button", "label": "Button", "default": "Shop the drop" },
+    { "type": "collection", "id": "drop_collection", "label": "Count pieces sold in", "info": "Adds up the custom.drop_sold number on the collection's products. Hidden when none is set." }
+  ],
+  "blocks": [
+    {
+      "type": "trust",
+      "name": "Trust point",
+      "limit": 4,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "nfc", "label": "Phone tap" }, { "value": "drop", "label": "Water drop" }, { "value": "globe", "label": "Globe" },
+          { "value": "lock", "label": "Lock" }, { "value": "eye", "label": "Eye" }, { "value": "check", "label": "Check" }
+        ], "default": "nfc" },
+        { "type": "text", "id": "text", "label": "Text", "default": "No app needed" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "US CODE hero (v3)", "blocks": [
+    { "type": "trust", "settings": { "icon": "nfc", "text": "No app needed" } },
+    { "type": "trust", "settings": { "icon": "drop", "text": "Washable chip" } },
+    { "type": "trust", "settings": { "icon": "globe", "text": "Ships worldwide" } }
+  ] }]
+}
+{% endschema %}

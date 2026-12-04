@@ -1,0 +1,13 @@
+{
+  "name": "uscode-theme-preview",
+  "private": true,
+  "type": "module",
+  "description": "Local renderer for the US CODE theme's own sections (LiquidJS + stubs). Not uploaded to Shopify.",
+  "dependencies": {
+    "apca-w3": "^0.1.9",
+    "axe-core": "4.10.3",
+    "culori": "^4.0.1",
+    "liquidjs": "10.21.0",
+    "playwright-core": "1.56.1"
+  }
+}

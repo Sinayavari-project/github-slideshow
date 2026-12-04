@@ -1,0 +1,10 @@
+{%- doc -%}
+  Text with highlighted words: anything between asterisks is set in the accent colour,
+  e.g. "A T-shirt that plays back your *memory*". Output is escaped.
+  @param {string} text - The text
+{%- enddoc -%}
+{%- assign parts = text | split: '*' -%}
+{%- for part in parts -%}
+  {%- assign odd = forloop.index0 | modulo: 2 -%}
+  {%- if odd == 1 -%}<span class="u-hl">{{ part | escape }}</span>{%- else -%}{{ part | escape }}{%- endif -%}
+{%- endfor -%}
